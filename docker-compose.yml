@@ -1,5 +1,4 @@
-# OPC UA MES simulator. Runs alone:  docker compose -f apps/opcua-mes/docker-compose.yml up -d --build   (from sims/)
-# or with every app:                  docker compose up -d --build                                         (from sims/)
+# OPC UA MES simulator. Runs alone:  docker compose up -d --build   (from source, for development; the installer uses install/docker-compose.yml)
 #
 # On the plant-floor network the MES is opc.tcp://opcua-mes:4840/UA/MES (or 172.30.0.12:4840), the
 # address the Fuuz gateway uses once it joins the network. From the PC: opc.tcp://localhost:4842/UA/MES
@@ -9,11 +8,11 @@
 
 services:
   opcua-mes:
-    build: { context: ../.., dockerfile: apps/opcua-mes/Dockerfile }
-    image: plant-sim/opcua-mes:0.1.0
+    build: .
+    image: plant-sim-opcua-mes:dev
     hostname: opcua-mes
     environment:
-      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # core/API.md § Access
+      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # @fuuz-sims/sdk core/API.md § Access
       SIM_API_TOKEN: ${SIM_API_TOKEN:-}
       PRESET: ${OPCUA_MES_PRESET:-mes-plant}
       DEVICE_NAME: ${OPCUA_MES_DEVICE_NAME:-}

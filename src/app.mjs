@@ -11,7 +11,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { Rng } from '@plant-sim/sim-core';
+import { Rng } from '@fuuz-sims/sdk';
 import { Mes, RS, rsText, joFromJson, STATE } from './mes.mjs';
 import { MesServer } from './opcua.mjs';
 
