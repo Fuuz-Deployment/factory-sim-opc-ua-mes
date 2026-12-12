@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "factory-sim-opc-ua-mes",
+  "name": "Factory Sim OPC UA MES",
+  "type": "app",
+  "tagline": "Devices and a live dashboard in Fuuz for the MES (OPC UA) simulator of the Factory Simulation Suite.",
+  "categories": [
+    "Manufacturing"
+  ],
+  "hosting": {
+    "cloud": {
+      "supported": true,
+      "minVersion": "",
+      "notes": "Needs the opcua-mes simulator and its device gateway, paired as sims-gateway"
+    },
+    "onprem": {
+      "supported": true,
+      "minVersion": "",
+      "notes": "Needs the opcua-mes simulator and its device gateway, paired as sims-gateway"
+    },
+    "edge": {
+      "supported": false,
+      "minVersion": "",
+      "notes": ""
+    }
+  },
+  "package": {
+    "asset": "*.fuuz"
+  },
+  "dependsOn": []
+}
