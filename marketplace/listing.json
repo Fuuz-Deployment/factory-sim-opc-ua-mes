@@ -30,7 +30,16 @@
         "body": "Factory Sim OPC UA MES Package adds the devices, data flows and MES Dashboard, already pointed at this simulator."
       }
     ],
-    "screenshots": []
+    "screenshots": [
+      {
+        "file": "images/photo-1.jpg",
+        "caption": "Reference photo: operators at their work centers on an assembly line. Photo: Remy Gieling on Unsplash."
+      },
+      {
+        "file": "images/photo-2.jpg",
+        "caption": "Reference photo: an operator running a press at a work center. Photo: Salvador Escalante on Unsplash."
+      }
+    ]
   },
   "pricing": {
     "model": "free",
