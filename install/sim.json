@@ -22,7 +22,7 @@
   },
   "fuuz": {
     "package": "Plant Sim OPC UA MES",
-    "packageVersion": "1.3.3",
+    "packageVersion": "1.3.4",
     "dashboardRoute": "/simsMes/plantSimMesDashboard",
     "devices": [
       "simsMesOpcua"
