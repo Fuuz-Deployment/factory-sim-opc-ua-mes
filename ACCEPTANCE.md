@@ -1,6 +1,6 @@
 # opcua-mes acceptance
 
-Run on the host with the stack up (`docker compose up -d --build opcua-mes` from `sims/`). Tick
+Run on the host with the simulator on (the fuuz-sim app, or `npm start` with `install/sim.json`'s environment). Tick
 each line and note the client version. Nothing here writes to a Fuuz tenant unless you choose to
 create the device and subscriptions yourself.
 
@@ -29,7 +29,7 @@ create the device and subscriptions yourself.
 - [ ] Security `all` (Protocol settings): Basic256Sha256 SignAndEncrypt connects after trusting the certificate
 
 ### Fuuz gateway (the acceptance target)
-- [ ] The gateway joins `plant-floor`; OPC UA connection to `opc.tcp://opcua-mes:4840/UA/MES`
+- [ ] The gateway (in Docker) connects over OPC UA to `opc.tcp://host.docker.internal:4842/UA/MES`
 - [ ] Device subscriptions on `MES/WorkCenters/WC-FILL01/QtyGood`, `…/OEE`, `MES/JobOrders/Slot01/State` deliver changes
 - [ ] 300+ subscriptions at once (one session each): all deliver (server allows 2000 sessions)
 - [ ] Write to `MES/Dispatch/Request` from a Fuuz flow → `Dispatch/ReturnStatus` = 1 and the job appears in a slot

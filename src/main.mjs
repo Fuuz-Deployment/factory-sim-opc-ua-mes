@@ -5,12 +5,12 @@
  * Environment (besides the core's UI_PORT, PRESET, STATE_FILE, DEVICE_NAME, SEED, TIME_FACTOR):
  *   OPCUA_PORT       OPC UA port (default 4840)
  *   ADVERTISE_HOST   host name shown in the UI's endpoint (default localhost)
- *   ADVERTISE_PORT   port shown with it (the published host port in Docker; default OPCUA_PORT)
- *   PLANT_FLOOR_HOST the name on the plant-floor network, shown as a second endpoint (opcua-mes)
+ *   ADVERTISE_PORT   port shown with it (default OPCUA_PORT)
+ *   PLANT_FLOOR_HOST another name clients reach it by, shown as a second endpoint (unset by default)
  *   OPCUA_ALT_HOSTS  extra host names / IPs clients may use (comma list); always includes
  *                    opcua-mes, localhost, 127.0.0.1, host.docker.internal and ADVERTISE_HOST
  *   OPCUA_ADVERTISED_URLS  extra endpoint URLs (comma list); default opc.tcp://ADVERTISE_HOST:ADVERTISE_PORT
- *                    when that port differs from OPCUA_PORT (Docker port publishing)
+ *                    when that port differs from OPCUA_PORT (a forwarded port)
  *   OPCUA_APPLICATION_URI  default urn:plant-sims:opcua-mes (namespace 1; keep it stable)
  */
 import fs from 'node:fs';
@@ -97,7 +97,7 @@ export async function main(overrides = {}) {
   const stateFile = env.STATE_FILE || ctx.store.file;
   const host = env.ADVERTISE_HOST || 'localhost';
   const altHosts = [...new Set(['opcua-mes', 'localhost', '127.0.0.1', 'host.docker.internal', host, ...String(env.OPCUA_ALT_HOSTS || '').split(',').map(s => s.trim()).filter(Boolean)])];
-  /* extra endpoint URLs for clients that reach the server through a published port (Docker) */
+  /* extra endpoint URLs for clients that reach the server through a forwarded port */
   const advertisedUrls = String(env.OPCUA_ADVERTISED_URLS || (env.ADVERTISE_PORT && +env.ADVERTISE_PORT !== meta.port ? `opc.tcp://${host}:${env.ADVERTISE_PORT}` : ''))
     .split(',').map(x => x.trim()).filter(Boolean);
   const app = new MesApp(ctx.sim, { port: overrides.opcuaPort ?? meta.port, altHosts, advertisedUrls, applicationUri: env.OPCUA_APPLICATION_URI || 'urn:plant-sims:opcua-mes', dataDir: path.dirname(stateFile) });

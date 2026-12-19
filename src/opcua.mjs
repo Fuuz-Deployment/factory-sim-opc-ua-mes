@@ -107,7 +107,7 @@ export class MesServer {
       port: this.opts.port,
       resourcePath: s.resourcePath || '/UA/MES',
       alternateHostname: this.opts.altHosts,
-      /* extra endpoint URLs (e.g. opc.tcp://localhost:4842 when Docker publishes 4840 as 4842) */
+      /* extra endpoint URLs (e.g. opc.tcp://localhost:4842 when a forwarded port 4842 reaches 4840) */
       advertisedEndpoints: (this.opts.advertisedUrls || []).map(u => u.replace(/\/+$/, '') + (s.resourcePath || '/UA/MES')),
       nodeset_filename: [nodesets.standard, nodesets.isa95JobControl, nodesets.machineryJobs],
       serverCertificateManager: certificateManager,
