@@ -16,18 +16,19 @@ Protocol research and sources: [PROTOCOL.md](PROTOCOL.md). Acceptance against re
 
 ## Run
 ```
-node src/main.mjs                    # from sims/apps/opcua-mes: OPC UA opc.tcp://localhost:4840/UA/MES, UI http://localhost:8080
+npm ci                               # Node.js 22 or later
+node src/main.mjs                    # OPC UA opc.tcp://localhost:4840/UA/MES, UI http://localhost:8080
 npm test                             # node-opcua client end to end (asyncua too, if Python has it)
 npm run preset                       # regenerate presets/mes-plant.json from tools/make-preset.mjs
 ```
-Docker (from `sims/`): `docker compose up -d --build opcua-mes` → UI http://localhost:7012,
-OPC UA `opc.tcp://localhost:4842/UA/MES` from the PC, `opc.tcp://opcua-mes:4840/UA/MES` (or
-172.30.0.12) on the plant-floor network.
+In the fuuz-sim app it runs with `install/sim.json`'s environment (`PRESET=mes-plant`, `OPCUA_PORT=4842`,
+`UI_PORT=7012`) → UI http://localhost:7012, OPC UA `opc.tcp://localhost:4842/UA/MES` from the PC. The Fuuz
+gateway runs in Docker and reaches it at `opc.tcp://host.docker.internal:4842/UA/MES`.
 
 | Env | Default | |
 |---|---|---|
 | `OPCUA_PORT` | 4840 | OPC UA port |
-| `ADVERTISE_HOST` / `ADVERTISE_PORT` | localhost / OPCUA_PORT | the URL shown in the UI; when the port differs (Docker publishing), it is also advertised as an extra endpoint |
+| `ADVERTISE_HOST` / `ADVERTISE_PORT` | localhost / OPCUA_PORT | the URL shown in the UI; when the port differs (a forwarded port), it is also advertised as an extra endpoint |
 | `OPCUA_ALT_HOSTS` | | extra host names / IPs for the endpoint and certificate (`opcua-mes`, `localhost`, `127.0.0.1`, `host.docker.internal` are built in) |
 | `OPCUA_ADVERTISED_URLS` | | extra endpoint URLs (comma list) |
 | `OPCUA_APPLICATION_URI` | `urn:plant-sims:opcua-mes` | namespace 1; keep it stable |

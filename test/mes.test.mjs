@@ -260,7 +260,7 @@ test('rename: the new name is visible (Info/SystemName, ApplicationName on GetEn
   const probe = OPCUAClient.create({ endpointMustExist: false, connectionStrategy: { maxRetry: 1 } });
   await probe.connect(url);
   const eps = await probe.getEndpoints();
-  /* the published-port URL (Docker) is advertised too: a client that came in on it gets endpoints for it */
+  /* the forwarded-port URL is advertised too: a client that came in on it gets endpoints for it */
   const viaPublished = await probe.getEndpoints({ endpointUrl: `opc.tcp://localhost:${OPC_PORT + 1}/UA/MES` });
   await probe.disconnect();
   assert.equal(eps[0].server.applicationName.text, 'MES-MONTERREY-02');

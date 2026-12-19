@@ -13,5 +13,19 @@
     "bootcamp-301",
     "discrete",
     "business"
-  ]
+  ],
+  "env": {
+    "PRESET": "mes-plant",
+    "OPCUA_PORT": "4842",
+    "ADVERTISE_HOST": "localhost",
+    "ADVERTISE_PORT": "4842"
+  },
+  "fuuz": {
+    "package": "Plant Sim OPC UA MES",
+    "packageVersion": "1.3.3",
+    "dashboardRoute": "/simsMes/plantSimMesDashboard",
+    "devices": [
+      "simsMesOpcua"
+    ]
+  }
 }
